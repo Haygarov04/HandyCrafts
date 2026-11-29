@@ -1,7 +1,7 @@
 "use client";
 
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
-import { currentCm, maxQty, type ProductId } from "@/lib/catalog";
+import { currentCm, maxQty, priceFor, sizesFor, type ProductId } from "@/lib/catalog";
 
 export type CartItem = {
   draftId: string;
@@ -29,6 +29,15 @@ type Cart = {
 };
 
 const STORAGE = "hc_cart_v1";
+
+function upToDate(item: CartItem): CartItem {
+  const cm = currentCm(item.product, item.cm);
+  const subject = item.subject || (item.product === "keychain" ? "pet" : "person");
+  const people = item.people || 1;
+  if (priceFor(item.product, cm, people, subject) !== null) return { ...item, cm };
+  const size = sizesFor(item.product, subject)[0];
+  return size ? { ...item, cm: size.cm, price: priceFor(item.product, size.cm, people, subject) ?? item.price } : { ...item, cm };
+}
 const CartContext = createContext<Cart | null>(null);
 
 export function CartProvider({ children }: { children: React.ReactNode }) {
@@ -40,8 +49,9 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
     try {
       const saved = JSON.parse(localStorage.getItem(STORAGE) || "[]");
       // Older carts may hold the renamed sizes (10 → 14 cm, 15 → 17 cm); same price, new name.
+      // A size no longer made for this subject (a 14 cm figurine of a person) moves to the smallest one on offer.
       // eslint-disable-next-line react-hooks/set-state-in-effect -- hydrate from storage once
-      if (Array.isArray(saved)) setItems(saved.filter((item) => item && item.draftId).map((item) => ({ ...item, cm: currentCm(item.product, item.cm) })));
+      if (Array.isArray(saved)) setItems(saved.filter((item) => item && item.draftId).map((item: CartItem) => upToDate(item)));
     } catch {}
     setReady(true);
   }, []);

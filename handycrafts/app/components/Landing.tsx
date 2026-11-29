@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { catalog, type ProductId } from "@/lib/catalog";
+import { type ProductId, sizesFor } from "@/lib/catalog";
 import { dict, localize, type Lang } from "@/lib/i18n";
 import { landingLinks } from "@/lib/landing-links";
 import { breadcrumbJsonLd, faqJsonLd, productJsonLd } from "@/lib/site";
@@ -28,7 +28,8 @@ export type LandingContent = {
 export default function Landing({ content, lang }: { content: LandingContent; lang: Lang }) {
   const t = dict[lang];
   const href = (path: string) => localize(lang, path);
-  const sizes = catalog[content.product].sizes;
+  // The pet pages still offer the 14 cm figurine; pages about people start at 17 cm.
+  const sizes = sizesFor(content.product, content.cta.href.includes("subject=pet") ? "pet" : "person");
   const steps = t.landing.steps;
   return (
     <>

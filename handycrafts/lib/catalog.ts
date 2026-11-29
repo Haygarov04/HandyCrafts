@@ -6,7 +6,8 @@ export const catalog = {
     short: "Цяла фигура върху основа",
     line: "Цял ръст, върху ниска кръгла основа. Стои на рафт, бюро или торта.",
     sizes: [
-      { cm: 14, price: 40, group: { 2: 60, 3: 70 } },
+      // 14 cm is made of pets only now; figurines of people start at 17 cm.
+      { cm: 14, price: 40, group: { 2: 60, 3: 70 }, petOnly: true },
       { cm: 17, price: 60, group: { 2: 80, 3: 90 } },
       { cm: 20, price: 80, group: { 2: 100, 3: 110 } },
     ],
@@ -92,9 +93,14 @@ export function isProductId(value: unknown): value is ProductId {
   return typeof value === "string" && value in catalog;
 }
 
-/** A kit of a pet costs less than one of a person (`pet` on its sizes). */
-export function priceFor(product: ProductId, cm: number, people = 1, subject: SubjectId = "person") {
-  const size = catalog[product].sizes.find((item) => item.cm === cm);
+/** The sizes on offer for a subject: some (`petOnly`) are made of pets only. */
+export function sizesFor(product: ProductId, subject: SubjectId = "person") {
+  return catalog[product].sizes.filter((size) => subject === "pet" || !("petOnly" in size && size.petOnly));
+}
+
+/** A kit of a pet costs less than one of a person (`pet` on its sizes). Null for a size not on offer. */
+export function priceFor(product: ProductId, cm: number, people = 1, subject: SubjectId = product === "keychain" ? "pet" : "person") {
+  const size = sizesFor(product, subject).find((item) => item.cm === cm);
   if (!size) return null;
   if (subject === "pet" && "pet" in size) return size.pet;
   if (people > 1 && "group" in size) return size.group[people as 2 | 3] ?? size.price;
@@ -103,7 +109,7 @@ export function priceFor(product: ProductId, cm: number, people = 1, subject: Su
 }
 
 export function fromPrice(product: ProductId, subject: SubjectId = "person") {
-  return Math.min(...catalog[product].sizes.map((item) => priceFor(product, item.cm, 1, subject) ?? item.price));
+  return Math.min(...sizesFor(product, subject).map((item) => priceFor(product, item.cm, 1, subject) ?? item.price));
 }
 
 export function money(value: number) {

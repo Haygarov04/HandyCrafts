@@ -12,7 +12,7 @@ const allSizes = [...new Set(productIds.flatMap((id) => catalog[id].sizes.map((s
 
 const choiceSchema = {
   product: { type: "string", enum: productIds, description: "figurine (hand-painted), kit (paint it yourself) or keychain (pets only)." },
-  size_cm: { type: "number", enum: allSizes, description: "Height in cm. figurine: 14/17/20, kit: 17/20, keychain: 6/10." },
+  size_cm: { type: "number", enum: allSizes, description: "Height in cm. figurine: 17/20 (a pet also 14), kit: 17/20, keychain: 6/10." },
   subject: { type: "string", enum: ["person", "pet"], description: "Who the figurine shows. Default person (pet for keychain)." },
   people: { type: "integer", minimum: 1, maximum: maxPeople, description: "People on one base (person only). Default 1." },
 };

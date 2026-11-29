@@ -1,4 +1,4 @@
-import { catalog, isProductId, isSubjectId, maxPeople, priceFor, productIds, productionDays, type ProductId, type SubjectId } from "@/lib/catalog";
+import { catalog, isProductId, isSubjectId, maxPeople, priceFor, productIds, productionDays, sizesFor, type ProductId, type SubjectId } from "@/lib/catalog";
 import { realPieces } from "@/lib/gallery";
 import { dict } from "@/lib/i18n";
 import { incr } from "@/lib/kv";
@@ -67,7 +67,7 @@ export function listProducts() {
         price_eur:
           id === "keychain"
             ? { pet: size.price }
-            : { one_person: size.price, two_people: priceFor(id, size.cm, 2), three_people: priceFor(id, size.cm, 3), pet: priceFor(id, size.cm, 1, "pet") },
+            : { one_person: priceFor(id, size.cm, 1) ?? undefined, two_people: priceFor(id, size.cm, 2) ?? undefined, three_people: priceFor(id, size.cm, 3) ?? undefined, pet: priceFor(id, size.cm, 1, "pet") },
       })),
     })),
   };
@@ -82,9 +82,9 @@ export function readChoice(input: Record<string, unknown>): Choice {
   const subject = String(input.subject ?? (product === "keychain" ? "pet" : "person"));
   if (!isSubjectId(subject)) throw new AgentError("subject must be person or pet.");
   if (product === "keychain" && subject !== "pet") throw new AgentError("Keychains are made of pets only.");
-  const sizes = catalog[product].sizes.map((size) => size.cm as number);
+  const sizes = sizesFor(product, subject).map((size) => size.cm as number);
   const size = Number(input.size_cm ?? sizes[0]);
-  if (!sizes.includes(size)) throw new AgentError(`size_cm for ${product} must be one of: ${sizes.join(", ")}.`);
+  if (!sizes.includes(size)) throw new AgentError(`size_cm for ${product} of a ${subject} must be one of: ${sizes.join(", ")}.`);
   const people = subject === "pet" ? 1 : Math.floor(Number(input.people ?? 1));
   if (!(people >= 1 && people <= maxPeople)) throw new AgentError(`people must be 1 to ${maxPeople}.`);
   return { product, size_cm: size, subject, people };

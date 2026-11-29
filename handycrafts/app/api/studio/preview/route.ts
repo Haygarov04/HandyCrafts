@@ -59,7 +59,7 @@ export async function POST(req: Request) {
     const pose = cleanText(form.get("pose"), 300);
 
     // Keychains are only made of pets now.
-    if (!isProductId(product) || !isOffered(product, subject) || priceFor(product, cm) === null) {
+    if (!isProductId(product) || !isOffered(product, subject) || priceFor(product, cm, 1, subject) === null) {
       return NextResponse.json({ error: tr("Избери продукт и размер.", "Choose a product and size.") }, { status: 400 });
     }
     const people = normalizePeople(product, subject, form.get("people"));

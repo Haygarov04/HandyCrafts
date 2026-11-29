@@ -35,11 +35,11 @@ type Topic = {
 };
 
 const priceBg = {
-  figurine: "Фигурка 14 см е 40 €, 17 см е 60 €, 20 см е 80 €.",
+  figurine: "Фигурка на човек 17 см е 60 €, 20 см е 80 €. Фигурка на любимец може и 14 см за 40 €.",
   group: "Двама на една основа: 60 € / 80 € / 100 €, трима: 70 € / 90 € / 110 € (14 / 17 / 20 см).",
 };
 const priceEn = {
-  figurine: "A figurine is €40 for 14 cm, €60 for 17 cm and €80 for 20 cm.",
+  figurine: "A figurine of a person is €60 for 17 cm and €80 for 20 cm. A pet figurine also comes in 14 cm for €40.",
   group: "Two people on one base: €60 / €80 / €100, three: €70 / €90 / €110 (14 / 17 / 20 cm).",
 };
 
@@ -181,7 +181,7 @@ const topics: Topic[] = [
       alt: "Фигурка на момиче до снимката ѝ — подарък за рожден ден",
       sections: [
         { title: "Персонално до детайла", text: ["Опиши в студиото какво обича рожденикът — китара, топка, чаша кафе, любимата тениска — и то ще е във визуализацията."] },
-        { title: "За всяка възраст", text: ["За дете, приятелка, мама, татко или колега. Най-малката фигурка, 14 см, е 40 €."] },
+        { title: "За всяка възраст", text: ["За дете, приятелка, мама, татко или колега. Фигурка на човек е от 60 € (17 см)."] },
       ],
       faq: [
         { q: "Ще стане ли до рождения ден?", a: "Изработката е 10–15 работни дни плюс 1–2 дни доставка. Напиши датата в бележката." },
@@ -199,7 +199,7 @@ const topics: Topic[] = [
       alt: "Figurine of a girl next to her photo — a birthday gift",
       sections: [
         { title: "Personal down to the detail", text: ["Describe what they love in the studio — a guitar, a ball, a cup of coffee, a favourite T-shirt — and it will be in the preview."] },
-        { title: "For any age", text: ["For a child, a friend, mum, dad or a colleague. The smallest figurine, 14 cm, is €40."] },
+        { title: "For any age", text: ["For a child, a friend, mum, dad or a colleague. A figurine of a person starts at €60 (17 cm)."] },
       ],
       faq: [
         { q: "Will it arrive before the birthday?", a: "Making takes 10–15 working days plus 1–2 days delivery. Add the date to the note." },
@@ -546,7 +546,7 @@ const topics: Topic[] = [
       metaTitle: "Подарък за колега — фигурка по снимка",
       kicker: "Работа",
       title: "Подарък за колега, който ще го разсмее",
-      lead: "Фигурка на колегата за бюрото — за рожден ден, напускане или добре свършен проект. От 40 €.",
+      lead: "Фигурка на колегата за бюрото — за рожден ден, напускане или добре свършен проект. От 60 €.",
       cta: "Направи фигурката",
       alt: "Фигурка на човек по снимка",
       sections: [
@@ -563,7 +563,7 @@ const topics: Topic[] = [
       metaTitle: "Gift for a colleague — a figurine from a photo",
       kicker: "Work",
       title: "A gift that will make your colleague laugh",
-      lead: "A figurine of your colleague for their desk — for a birthday, a farewell or a job well done. From €40.",
+      lead: "A figurine of your colleague for their desk — for a birthday, a farewell or a job well done. From €60.",
       cta: "Make the figurine",
       alt: "Figurine of a person made from a photo",
       sections: [
@@ -673,7 +673,7 @@ const topics: Topic[] = [
       ],
       faq: [
         { q: "Ще ѝ хареса ли как изглежда?", a: "Виждаш визуализацията преди поръчката и можеш да я пробваш няколко пъти." },
-        { q: "Колко е най-малката?", a: "Фигурка 14 см е 40 €." },
+        { q: "Колко е най-малката?", a: "Фигурка на човек е най-малко 17 см, за 60 €. Фигурка на любимец може и 14 см, за 40 €." },
         { q: "Колко струва?", a: priceBg.figurine },
       ],
     },
@@ -690,7 +690,7 @@ const topics: Topic[] = [
       ],
       faq: [
         { q: "Will she like how it looks?", a: "You see the preview before ordering and can try it several times." },
-        { q: "What is the smallest size?", a: "A 14 cm figurine is €40." },
+        { q: "What is the smallest size?", a: "A figurine of a person is at least 17 cm, for €60. A pet figurine can also be 14 cm, for €40." },
         { q: "How much is it?", a: priceEn.figurine },
       ],
     },

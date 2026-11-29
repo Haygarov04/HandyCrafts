@@ -9,7 +9,7 @@ const sizes = [...new Set(productIds.flatMap((id) => catalog[id].sizes.map((size
 const q = (name: string, description: string, schema: Record<string, unknown>, required = false) => ({ name, in: "query", required, description, schema });
 const choice = [
   q("product", "figurine (hand-painted), kit (paint it yourself) or keychain (pets only)", { type: "string", enum: productIds }, true),
-  q("size_cm", "Height in cm. figurine 14/17/20, kit 17/20, keychain 6/10", { type: "integer", enum: sizes }),
+  q("size_cm", "Height in cm. figurine 17/20 (a pet also 14), kit 17/20, keychain 6/10", { type: "integer", enum: sizes }),
   q("subject", "person or pet", { type: "string", enum: ["person", "pet"] }),
   q("people", "People on one base (person only)", { type: "integer", minimum: 1, maximum: maxPeople }),
 ];

@@ -27,9 +27,9 @@ export function GET() {
     sizes: catalog[id].sizes.map((size) => ({
       height_cm: size.cm,
       price_eur: {
-        one_person: id === "keychain" ? undefined : size.price,
-        two_people: id === "keychain" ? undefined : priceFor(id, size.cm, 2),
-        three_people: id === "keychain" ? undefined : priceFor(id, size.cm, 3),
+        one_person: id === "keychain" ? undefined : priceFor(id, size.cm, 1) ?? undefined,
+        two_people: id === "keychain" ? undefined : priceFor(id, size.cm, 2) ?? undefined,
+        three_people: id === "keychain" ? undefined : priceFor(id, size.cm, 3) ?? undefined,
         pet: priceFor(id, size.cm, 1, "pet"),
       },
     })),

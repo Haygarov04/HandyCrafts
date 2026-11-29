@@ -6,7 +6,7 @@ import KitBox from "../KitBox";
 import JsonLd from "../JsonLd";
 import NewsletterBox from "../NewsletterBox";
 import ReviewsSection from "../ReviewsSection";
-import { catalog, fromPrice } from "@/lib/catalog";
+import { catalog, fromPrice, sizesFor } from "@/lib/catalog";
 import { dict, localize, type Lang } from "@/lib/i18n";
 import { faqJsonLd, productJsonLd } from "@/lib/site";
 import { realPieces } from "@/lib/gallery";
@@ -265,7 +265,7 @@ export default function Home({ lang }: { lang: Lang }) {
                 </span>
                 <span className="flex items-center justify-between gap-3 px-2 pb-1.5 pt-3">
                   <span className="flex flex-wrap gap-1.5">
-                    {catalog[item.product].sizes.map((size) => (
+                    {sizesFor(item.product).map((size) => (
                       <span key={size.cm} className="rounded-md border border-ink/10 px-2 py-1 text-xs text-ink/70">
                         {size.cm} {t.cm} · {t.money(size.price)}
                       </span>
@@ -328,7 +328,7 @@ export default function Home({ lang }: { lang: Lang }) {
 
             </div>
             <div className="mt-6 flex items-end justify-around gap-2 border-b-2 border-ink sm:gap-4">
-              {[...catalog.keychain.sizes.map((s) => ({ ...s, kind: "keychain" })), ...catalog.figurine.sizes.map((s) => ({ ...s, kind: "figurine" }))].map((size) => (
+              {[...catalog.keychain.sizes.map((s) => ({ ...s, kind: "keychain" })), ...sizesFor("figurine").map((s) => ({ ...s, kind: "figurine" }))].map((size) => (
                 <div key={`${size.kind}-${size.cm}`} className="flex flex-col items-center">
                   <span className="mb-2 text-xs text-ink/50">{t.money(size.price)}</span>
                   <span

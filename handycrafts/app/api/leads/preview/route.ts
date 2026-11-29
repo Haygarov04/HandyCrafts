@@ -30,7 +30,7 @@ export async function POST(req: Request) {
 
   const people = normalizePeople(draft.product, draft.subject || "person", draft.people);
   const asked = currentCm(draft.product, Number(body?.cm));
-  const cm = priceFor(draft.product, asked, people) === null ? currentCm(draft.product, draft.cm) : asked;
+  const cm = priceFor(draft.product, asked, people, draft.subject) === null ? currentCm(draft.product, draft.cm) : asked;
   const item: Lead["items"][number] = {
     draftId: draft.id,
     product: draft.product,

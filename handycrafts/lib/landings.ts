@@ -11,12 +11,12 @@ export const landingIds: LandingId[] = ["custom", "figurine", "pet", "gift", "ki
 export const landingContent: Record<LandingId, Record<Lang, LandingContent>> = {
   custom: {
     bg: {
-      metaTitle: "Персонализирани фигурки по снимка — 3D фигурки от 40 €",
+      metaTitle: "Персонализирани фигурки по снимка — 3D фигурки от 60 €",
       path: "/personalizirani-figurki",
       crumb: "Персонализирани фигурки",
       kicker: "Персонализирани 3D фигурки",
       title: "Персонализирани фигурки по твоя снимка",
-      lead: "Персонализирана 3D фигурка на човек, двойка или домашен любимец — направена по една снимка. Виждаш визуализацията за минута, поръчваш само ако ти харесва и плащаш с наложен платеж. Фигурки от 40 €.",
+      lead: "Персонализирана 3D фигурка на човек, двойка или домашен любимец — направена по една снимка. Виждаш визуализацията за минута, поръчваш само ако ти харесва и плащаш с наложен платеж. Фигурки от 60 €.",
       cta: { label: "Създай своята фигурка", href: "/studio" },
       image: { src: "/shop/hero-mobile.webp", alt: "Семейство с персонализирани фигурки на всеки от тях и на кучето", ratio: "aspect-[9/16] max-h-[36rem]" },
       product: "figurine",
@@ -39,7 +39,7 @@ export const landingContent: Record<LandingId, Record<Lang, LandingContent>> = {
         {
           title: "Размери и цени",
           text: [
-            "Фигурките са 14 см за 40 €, 17 см за 60 € и 20 см за 80 €. Двама или трима души на една основа излизат по-евтино от отделни фигурки — от 60 €.",
+            "Фигурките на хора са 17 см за 60 € и 20 см за 80 €. Двама или трима души на една основа излизат по-евтино от отделни фигурки — от 80 €. Фигурка на любимец може и 14 см за 40 €.",
             "Цената е крайна за фигурката. Плащаш с наложен платеж, когато получиш пратката от Еконт или Спиди — без предплащане и без карта.",
           ],
         },
@@ -58,7 +58,7 @@ export const landingContent: Record<LandingId, Record<Lang, LandingContent>> = {
         },
       ],
       faq: [
-        { q: "Колко струва персонализирана фигурка?", a: "Фигурка 14 см е 40 €, 17 см — 60 €, 20 см — 80 €. Плащаш с наложен платеж." },
+        { q: "Колко струва персонализирана фигурка?", a: "Фигурка 17 см е 60 €, 20 см — 80 €. Плащаш с наложен платеж." },
         { q: "Каква снимка ми трябва?", a: "Една ясна снимка на светло, на която лицето се вижда добре. За фигурка в цял ръст е най-добре човекът да е целият в кадър." },
         { q: "Ще видя ли фигурката преди да поръчам?", a: "Да. След като качиш снимката, за около минута виждаш визуализация. Поръчваш само ако ти харесва." },
         { q: "Колко време отнема?", a: `Изработката е ${productionDays}. Доставката с Еконт или Спиди е обикновено 1–2 работни дни след това.` },
@@ -66,12 +66,12 @@ export const landingContent: Record<LandingId, Record<Lang, LandingContent>> = {
       ],
     },
     en: {
-      metaTitle: "Personalised figurines from a photo — 3D figurines from €40",
+      metaTitle: "Personalised figurines from a photo — 3D figurines from €60",
       path: "/personalizirani-figurki",
       crumb: "Personalised figurines",
       kicker: "Personalised 3D figurines",
       title: "Personalised figurines from your photo",
-      lead: "A personalised 3D figurine of a person, a couple or a pet — made from one photo. See the preview in a minute, order only if you like it and pay cash on delivery. Figurines from €40.",
+      lead: "A personalised 3D figurine of a person, a couple or a pet — made from one photo. See the preview in a minute, order only if you like it and pay cash on delivery. Figurines from €60.",
       cta: { label: "Create your figurine", href: "/studio" },
       image: { src: "/shop/hero-mobile.webp", alt: "A family holding personalised figurines of each of them and their dog", ratio: "aspect-[9/16] max-h-[36rem]" },
       product: "figurine",
@@ -94,7 +94,7 @@ export const landingContent: Record<LandingId, Record<Lang, LandingContent>> = {
         {
           title: "Sizes and prices",
           text: [
-            "Figurines are 14 cm for €40, 17 cm for €60 and 20 cm for €80. Two or three people on one base cost less than separate figurines — from €60.",
+            "Figurines of people are 17 cm for €60 and 20 cm for €80. Two or three people on one base cost less than separate figurines — from €80. A pet figurine also comes in 14 cm for €40.",
             "The price is final for the figurine. You pay cash on delivery when the parcel arrives with Econt or Speedy — no prepayment and no card.",
           ],
         },
@@ -113,7 +113,7 @@ export const landingContent: Record<LandingId, Record<Lang, LandingContent>> = {
         },
       ],
       faq: [
-        { q: "How much is a personalised figurine?", a: "A 14 cm figurine is €40, 17 cm is €60 and 20 cm is €80. You pay cash on delivery." },
+        { q: "How much is a personalised figurine?", a: "A 17 cm figurine is €60 and 20 cm is €80. You pay cash on delivery." },
         { q: "What photo do I need?", a: "One clear, well-lit photo where the face is easy to see. For a full-body figurine the person should be fully in the shot." },
         { q: "Will I see the figurine before I order?", a: "Yes. After you upload the photo you see a preview in about a minute. You order only if you like it." },
         { q: "How long does it take?", a: `Making it takes ${productionDaysEn}. Delivery with Econt or Speedy usually takes 1–2 working days after that.` },
@@ -123,7 +123,7 @@ export const landingContent: Record<LandingId, Record<Lang, LandingContent>> = {
   },
   figurine: {
     bg: {
-    metaTitle: "Фигурка по снимка — 3D фигурка на човек от 40 €",
+    metaTitle: "Фигурка по снимка — 3D фигурка на човек от 60 €",
     path: "/figurka-po-snimka",
     crumb: "Фигурка по снимка",
     kicker: "3D фигурка по снимка",
@@ -138,7 +138,7 @@ export const landingContent: Record<LandingId, Record<Lang, LandingContent>> = {
         title: "Какво представлява фигурката по снимка",
         text: [
           "Това е малка скулптура в цял ръст на конкретен човек — със същата прическа, очила, дрехи и усмивка като на снимката. Пропорциите са леко стилизирани, с малко по-голяма глава, за да е фигурката симпатична и да се виждат добре чертите на лицето.",
-          "Фигурката стои на кръгла основа и се предлага в три размера: 14 см за бюро или рафт, 17 см като основен подарък и 20 см, когато искаш повече детайл.",
+          "Фигурката стои на кръгла основа и се предлага в два размера: 17 см като основен подарък и 20 см, когато искаш повече детайл.",
         ],
       },
       {
@@ -151,18 +151,18 @@ export const landingContent: Record<LandingId, Record<Lang, LandingContent>> = {
       {
         title: "Цена и доставка",
         text: [
-          "Фигурка 14 см струва 40 €, 17 см — 60 €, 20 см — 80 €. Плащаш с наложен платеж при получаване, доставката е с Еконт или Спиди до офис или адрес в цяла България.",
+          "Фигурка 17 см струва 60 €, 20 см — 80 €. Плащаш с наложен платеж при получаване, доставката е с Еконт или Спиди до офис или адрес в цяла България.",
         ],
       },
     ],
     faq: [
-      { q: "Колко струва фигурка по снимка?", a: "Фигурка 14 см е 40 €, 17 см е 60 €, а 20 см е 80 €. Плащаш с наложен платеж при получаване." },
+      { q: "Колко струва фигурка по снимка?", a: "Фигурка 17 см е 60 €, а 20 см е 80 €. Плащаш с наложен платеж при получаване." },
       { q: "Колко ще прилича на човека?", a: "Визуализацията запазва лицето, прическата, очилата и дрехите от снимката. Готовата фигурка се довършва на ръка по нея, затова малки разлики в детайлите са нормални." },
       { q: "Може ли фигурка на двойка?", a: "Студиото прави по един човек. За двойка направи две фигурки или ни пиши и ще ти дадем цена за обща основа." },
     ],
     },
     en: {
-      metaTitle: "Custom figurine from a photo — a 3D figurine from €40",
+      metaTitle: "Custom figurine from a photo — a 3D figurine from €60",
       path: "/figurka-po-snimka",
       crumb: "Custom figurine from a photo",
       kicker: "3D figurine from a photo",
@@ -177,7 +177,7 @@ export const landingContent: Record<LandingId, Record<Lang, LandingContent>> = {
           title: "What a figurine from a photo is",
           text: [
             "It's a small full-body sculpture of a specific person — with the same hairstyle, glasses, clothes and smile as in the photo. The proportions are slightly stylised, with a bigger head, so the figurine is charming and the face reads clearly.",
-            "The figurine stands on a round base and comes in three sizes: 14 cm for a desk or shelf, 17 cm as the classic gift and 20 cm when you want more detail.",
+            "The figurine stands on a round base and comes in two sizes: 17 cm as the classic gift and 20 cm when you want more detail.",
           ],
         },
         {
@@ -190,12 +190,12 @@ export const landingContent: Record<LandingId, Record<Lang, LandingContent>> = {
         {
           title: "Price and delivery",
           text: [
-            "A figurine costs €40 for 14 cm, €60 for 17 cm and €80 for 20 cm. You pay cash on delivery; we ship with Econt or Speedy to an office or address anywhere in Bulgaria.",
+            "A figurine costs €60 for 17 cm and €80 for 20 cm. You pay cash on delivery; we ship with Econt or Speedy to an office or address anywhere in Bulgaria.",
           ],
         },
       ],
       faq: [
-        { q: "How much is a figurine from a photo?", a: "€40 for 14 cm, €60 for 17 cm and €80 for 20 cm. You pay cash on delivery." },
+        { q: "How much is a figurine from a photo?", a: "€60 for 17 cm and €80 for 20 cm. You pay cash on delivery." },
         { q: "How much will it look like the person?", a: "The preview keeps the face, hairstyle, glasses and clothes from the photo. The finished figurine is completed by hand from it, so small differences in detail are normal." },
         { q: "Can you make a couple?", a: "The studio makes one person at a time. For a couple, make two figurines or write to us for a quote on a shared base." },
       ],
@@ -281,12 +281,12 @@ export const landingContent: Record<LandingId, Record<Lang, LandingContent>> = {
   },
   gift: {
     bg: {
-    metaTitle: "Персонализиран подарък по снимка — фигурка от 40 €",
+    metaTitle: "Персонализиран подарък по снимка — фигурка от 60 €",
     path: "/personaliziran-podarak",
     crumb: "Персонализиран подарък",
     kicker: "Подарък, който не се забравя",
     title: "Персонализиран подарък по снимка",
-    lead: "Фигурка по снимка на човека, на когото подаряваш. За рожден ден, годишнина, сватба, Свети Валентин или Коледа — от 40 €, с наложен платеж.",
+    lead: "Фигурка по снимка на човека, на когото подаряваш. За рожден ден, годишнина, сватба, Свети Валентин или Коледа — от 60 €, с наложен платеж.",
     cta: { label: "Направи подаръка", href: "/studio" },
     image: { src: "/shop/hero-mobile.webp", alt: "Семейство с фигурки по снимка на всеки от тях и на кучето", ratio: "aspect-[9/16] max-h-[36rem]" },
     product: "figurine",
@@ -314,12 +314,12 @@ export const landingContent: Record<LandingId, Record<Lang, LandingContent>> = {
     ],
     },
     en: {
-      metaTitle: "Personalised gift from a photo — figurine from €40",
+      metaTitle: "Personalised gift from a photo — figurine from €60",
       path: "/personaliziran-podarak",
       crumb: "Personalised gift",
       kicker: "A gift they won't forget",
       title: "A personalised gift from a photo",
-      lead: "A figurine made from a photo of the person you're giving it to. For birthdays, anniversaries, weddings, Valentine's Day or Christmas — from €40, cash on delivery.",
+      lead: "A figurine made from a photo of the person you're giving it to. For birthdays, anniversaries, weddings, Valentine's Day or Christmas — from €60, cash on delivery.",
       cta: { label: "Make the gift", href: "/studio" },
       image: { src: "/shop/hero-mobile.webp", alt: "A family with figurines made from photos of each of them and their dog", ratio: "aspect-[9/16] max-h-[36rem]" },
       product: "figurine",
@@ -378,7 +378,7 @@ export const landingContent: Record<LandingId, Record<Lang, LandingContent>> = {
           title: "Размери и цени",
           text: [
             "Фигурка за оцветяване на един човек е 30 € (17 см) или 35 € (20 см). За двама — 40 € / 45 €, за трима на една основа — 50 € / 55 €. Фигурка за оцветяване на куче или котка е 20 € (17 см) или 25 € (20 см).",
-            "Ако предпочитате да я оцветим ние, ръчно оцветената фигурка е от 40 €. Плащате с наложен платеж при получаване, без предплащане.",
+            "Ако предпочитате да я оцветим ние, ръчно оцветената фигурка е от 60 €. Плащате с наложен платеж при получаване, без предплащане.",
           ],
         },
         {
@@ -426,7 +426,7 @@ export const landingContent: Record<LandingId, Record<Lang, LandingContent>> = {
           title: "Sizes and prices",
           text: [
             "A paint-your-own figurine of one person is €30 (17 cm) or €35 (20 cm). Two people are €40 / €45, three on one base €50 / €55. A dog or cat is €20 (17 cm) or €25 (20 cm).",
-            "If you'd rather we paint it, a hand-painted figurine starts at €40. You pay cash on delivery.",
+            "If you'd rather we paint it, a hand-painted figurine starts at €60. You pay cash on delivery.",
           ],
         },
         {

@@ -1,5 +1,5 @@
 import { articles } from "@/lib/blog";
-import { catalog, priceFor, productionDays } from "@/lib/catalog";
+import { catalog, fromPrice, priceFor, productionDays, sizesFor } from "@/lib/catalog";
 import { landingLinks } from "@/lib/landing-links";
 import { absolute, business, siteName, socials } from "@/lib/site";
 
@@ -9,7 +9,7 @@ export const dynamic = "force-static";
 const eur = (value: number | null) => `${value} €`;
 
 export function GET() {
-  const figurine = catalog.figurine.sizes.map((s) => `${s.cm} см — ${eur(s.price)} (2 души ${eur(s.group[2])}, 3 души ${eur(s.group[3])})`);
+  const figurine = sizesFor("figurine").map((s) => `${s.cm} см — ${eur(s.price)} (2 души ${eur(s.group[2])}, 3 души ${eur(s.group[3])})`);
   const kit = catalog.kit.sizes.map(
     (s) => `${s.cm} см — ${eur(s.price)} (2 души ${eur(s.group[2])}, 3 души ${eur(s.group[3])}, домашен любимец ${eur(priceFor("kit", s.cm, 1, "pet"))})`
   );
@@ -20,8 +20,9 @@ export function GET() {
 
 ## Продукти и цени (EUR)
 
-### Ръчно оцветена фигурка по снимка — от ${eur(catalog.figurine.sizes[0].price)}
+### Ръчно оцветена фигурка по снимка — от ${eur(fromPrice("figurine"))}
 ${figurine.map((line) => `- ${line}`).join("\n")}
+- Фигурка на домашен любимец: също и 14 см — ${eur(priceFor("figurine", 14, 1, "pet"))}
 
 ### „Оцвети сам“ — фигурка за оцветяване по снимка — от ${eur(priceFor("kit", catalog.kit.sizes[0].cm, 1, "pet"))}
 Пристига бяла и грундирана, с 6 бои в нейните цветове, 2 четки и шаблон за оцветяване. Подарък за семейства и двойки.

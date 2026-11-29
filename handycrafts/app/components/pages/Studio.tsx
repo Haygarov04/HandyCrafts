@@ -20,6 +20,7 @@ import {
   normalizePeople,
   priceFor,
   productIds,
+  sizesFor,
   currentCm,
   isOffered,
   productsFor,
@@ -46,7 +47,7 @@ export default function StudioPage() {
   const [product, setProduct] = useState<ProductId>("figurine");
   const [subject, setSubject] = useState<SubjectId>("person");
   const [peopleChoice, setPeopleChoice] = useState(1);
-  const [cm, setCm] = useState<number>(catalog.figurine.sizes[0].cm);
+  const [cm, setCm] = useState<number>(sizesFor("figurine")[0].cm);
   const [photoFile, setPhotoFile] = useState<File | null>(null);
   const [photoUrl, setPhotoUrl] = useState("");
   const [clothes, setClothes] = useState("");
@@ -91,7 +92,7 @@ export default function StudioPage() {
       setProduct(kept);
       setSubject(saved.subject);
       setPeopleChoice(saved.people || 1);
-      setCm(priceFor(kept, keptCm) !== null ? keptCm : catalog[kept].sizes[0].cm);
+      setCm(priceFor(kept, keptCm, 1, saved.subject) !== null ? keptCm : sizesFor(kept, saved.subject)[0].cm);
       setClothes(saved.clothes || "");
       setPose(saved.pose || "");
       setChristmas(Boolean(saved.christmas) || params.get("christmas") === "1");
@@ -106,7 +107,8 @@ export default function StudioPage() {
         if (requested === "keychain") setSubject("pet");
         setProduct(requested);
         const wanted = currentCm(requested, size);
-        setCm(priceFor(requested, wanted) !== null ? wanted : catalog[requested].sizes[0].cm);
+        const who2 = requested === "keychain" ? "pet" : isSubjectId(who) ? who : "person";
+        setCm(priceFor(requested, wanted, 1, who2) !== null ? wanted : sizesFor(requested, who2)[0].cm);
       }
     }
     loadPhoto().then((file) => {
@@ -156,14 +158,19 @@ export default function StudioPage() {
 
   function chooseProduct(id: ProductId) {
     setProduct(id);
-    setCm(catalog[id].sizes[0].cm);
+    setCm(sizesFor(id, subject)[0].cm);
     if (preview && preview.product !== id) setPreview(null);
   }
 
   function chooseSubject(id: SubjectId) {
     setSubject(id);
-    // Keychains are only made of pets.
-    if (!isOffered(product, id)) chooseProduct("figurine");
+    // Keychains are only made of pets, and 14 cm figurines too: switch to what this subject can have.
+    const next = isOffered(product, id) ? product : "figurine";
+    if (next !== product) {
+      setProduct(next);
+      if (preview && preview.product !== next) setPreview(null);
+    }
+    if (priceFor(next, cm, 1, id) === null) setCm(sizesFor(next, id)[0].cm);
     if (preview && preview.subject !== id) setPreview(null);
   }
 
@@ -388,7 +395,7 @@ export default function StudioPage() {
                   </span>
                   <span className="block min-w-0 p-3.5 sm:p-5">
                     <span className="block truncate text-base font-bold sm:font-display sm:text-xl sm:font-medium">{t.product[id].label}</span>
-                    <span className="mt-0.5 block text-sm text-ink/55">{t.from} {t.money(priceFor(id, catalog[id].sizes[0].cm, subject === "person" ? people : 1, subject) ?? 0)}</span>
+                    <span className="mt-0.5 block text-sm text-ink/55">{t.from} {t.money(priceFor(id, sizesFor(id, subject)[0].cm, subject === "person" ? people : 1, subject) ?? 0)}</span>
                     <span className={`mt-1 text-sm text-ink/60 ${wide ? "block" : "hidden sm:block"}`}>{t.product[id].short}</span>
                   </span>
                 </button>
@@ -417,7 +424,7 @@ export default function StudioPage() {
                         ))}
                       </span>
                       <span className="mt-1.5 block text-sm font-semibold">{s.peopleOption(n)}</span>
-                      <span className="text-xs text-ink/55">{t.money(priceFor(product, cm, n) ?? 0)}</span>
+                      <span className="text-xs text-ink/55">{t.money(priceFor(product, cm, n, subject) ?? 0)}</span>
                     </button>
                   ))}
                 </div>
@@ -870,7 +877,7 @@ function SizePicker({
     <div className={compact ? "" : "mt-8"}>
       <p className="text-sm font-semibold">{label}</p>
       <div className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-3">
-        {catalog[product].sizes.map((size) => (
+        {sizesFor(product, subject).map((size) => (
           <button
             key={size.cm}
             type="button"

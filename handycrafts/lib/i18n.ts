@@ -96,12 +96,12 @@ const bg = {
   meta: {
     title: "Персонализирани фигурки по снимка от 20 € | HandyCrafts",
     description:
-      "3D фигурка по твоя снимка — ръчно оцветена от 40 € или за оцветяване с бои и четки от 20 €. Визуализация за минута, наложен платеж.",
+      "3D фигурка по твоя снимка — ръчно оцветена от 60 € или за оцветяване с бои и четки от 20 €. Визуализация за минута, наложен платеж.",
     ogTitle: "HandyCrafts — фигурка по снимка",
     ogDescription: "Качи снимка, виж фигурката си веднага и я поръчай с наложен платеж.",
     studioTitle: "Създай фигурка по снимка",
     studioDescription:
-      "Качи снимка и за минута виж как ще изглежда твоята 3D фигурка. Оцветена от 40 € или за оцветяване от 20 €. Наложен платеж.",
+      "Качи снимка и за минута виж как ще изглежда твоята 3D фигурка. Оцветена от 60 € или за оцветяване от 20 €. Наложен платеж.",
     contactTitle: "Контакти",
     contactDescription: "Въпрос за фигурка по снимка, поръчка на няколко души или по-голям размер? Пиши на HandyCrafts, Русе.",
     termsTitle: "Общи условия",
@@ -213,12 +213,12 @@ const bg = {
     faqTitle: "Често питат",
     faqMore: "Друго? Пиши ни на",
     productFigurineName: "Персонализирана 3D фигурка по снимка",
-    productFigurineText: "3D фигурка на човек или домашен любимец по снимка, 14, 17 или 20 см.",
+    productFigurineText: "3D фигурка на човек по снимка, 17 или 20 см (на домашен любимец и 14 см).",
   },
   faq: [
     {
       q: "Колко струва фигурка на двама или трима?",
-      a: "Двама или трима души на една основа струват по-малко, отколкото отделни фигурки: 14 см — 60 € за двама и 70 € за трима, 17 см — 80 € / 90 €, 20 см — 100 € / 110 €.",
+      a: "Двама или трима души на една основа струват по-малко, отколкото отделни фигурки: 17 см — 80 € за двама и 90 € за трима, 20 см — 100 € / 110 €.",
     },
     {
       q: "Каква снимка работи най-добре?",
@@ -230,7 +230,7 @@ const bg = {
     },
     {
       q: "Колко струва и как се плаща?",
-      a: "Фигурка 14 см е 40 €, 17 см е 60 €, 20 см е 80 €. Фигурка за оцветяване („Оцвети сам“, с бои, четки и шаблон) е от 30 € за човек и от 20 € за любимец. Ключодържател на любимец е 6 см за 30 € или 10 см за 40 €. За двама или трима души на една основа виж въпроса по-горе. Плащаш с наложен платеж при получаване. Доставката е по тарифа на Еконт или Спиди.",
+      a: "Фигурка на човек 17 см е 60 €, 20 см е 80 €. Фигурка на любимец може и 14 см за 40 €. Фигурка за оцветяване („Оцвети сам“, с бои, четки и шаблон) е от 30 € за човек и от 20 € за любимец. Ключодържател на любимец е 6 см за 30 € или 10 см за 40 €. За двама или трима души на една основа виж въпроса по-горе. Плащаш с наложен платеж при получаване. Доставката е по тарифа на Еконт или Спиди.",
     },
     {
       q: "За колко време става?",
@@ -456,12 +456,12 @@ const en: Dict = {
   meta: {
     title: "Personalised figurines from a photo, from €20 | HandyCrafts",
     description:
-      "A 3D figurine from your photo — hand-painted from €40 or paint-your-own with paints and brushes from €20. Preview in a minute, cash on delivery.",
+      "A 3D figurine from your photo — hand-painted from €60 or paint-your-own with paints and brushes from €20. Preview in a minute, cash on delivery.",
     ogTitle: "HandyCrafts — a figurine from your photo",
     ogDescription: "Upload a photo, see your figurine right away and order with cash on delivery.",
     studioTitle: "Create a figurine from a photo",
     studioDescription:
-      "Upload a photo and see your 3D figurine in about a minute. Hand-painted from €40 or paint-your-own from €20. Cash on delivery.",
+      "Upload a photo and see your 3D figurine in about a minute. Hand-painted from €60 or paint-your-own from €20. Cash on delivery.",
     contactTitle: "Contact",
     contactDescription: "A question about a custom figurine, a group order or a bigger size? Write to HandyCrafts in Ruse, Bulgaria.",
     termsTitle: "Terms and conditions",
@@ -572,12 +572,12 @@ const en: Dict = {
     faqTitle: "Common questions",
     faqMore: "Something else? Write to",
     productFigurineName: "Custom 3D figurine from a photo",
-    productFigurineText: "A 3D figurine of a person or pet made from a photo, 14, 17 or 20 cm.",
+    productFigurineText: "A 3D figurine of a person made from a photo, 17 or 20 cm (a pet also 14 cm).",
   },
   faq: [
     {
       q: "How much is a figurine of two or three people?",
-      a: "Two or three people on one base cost less than separate figurines: 14 cm — €60 for two and €70 for three, 17 cm — €80 / €90, 20 cm — €100 / €110.",
+      a: "Two or three people on one base cost less than separate figurines: 17 cm — €80 for two and €90 for three, 20 cm — €100 / €110.",
     },
     {
       q: "What kind of photo works best?",
@@ -589,7 +589,7 @@ const en: Dict = {
     },
     {
       q: "How much does it cost and how do I pay?",
-      a: "A figurine is €40 for 14 cm, €60 for 17 cm and €80 for 20 cm. A paint-your-own figurine (with paints, brushes and a colour guide) is from €30 for a person and €20 for a pet. A pet keychain is €30 for 6 cm or €40 for 10 cm. For two or three people on one base see the question above. You pay cash on delivery. Delivery is charged at the Econt or Speedy rate.",
+      a: "A figurine of a person is €60 for 17 cm and €80 for 20 cm; a pet figurine also comes in 14 cm for €40. A paint-your-own figurine (with paints, brushes and a colour guide) is from €30 for a person and €20 for a pet. A pet keychain is €30 for 6 cm or €40 for 10 cm. For two or three people on one base see the question above. You pay cash on delivery. Delivery is charged at the Econt or Speedy rate.",
     },
     {
       q: "How long does it take?",

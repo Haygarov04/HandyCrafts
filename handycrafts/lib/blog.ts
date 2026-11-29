@@ -1,6 +1,6 @@
 // Blog articles (Bulgarian only). They aren't linked from the home page: only from the footer and the
 // sitemap, so search engines and AI search find them without them crowding the shop.
-import { catalog, priceFor, productionDays } from "@/lib/catalog";
+import { catalog, fromPrice, priceFor, productionDays } from "@/lib/catalog";
 
 export type BlogArticle = {
   slug: string;
@@ -15,7 +15,7 @@ export type BlogArticle = {
   cta: { label: string; href: string };
 };
 
-const figurineFrom = catalog.figurine.sizes[0].price;
+const figurineFrom = fromPrice("figurine");
 const kitFrom = catalog.kit.sizes[0].price;
 const kitPetFrom = priceFor("kit", catalog.kit.sizes[0].cm, 1, "pet");
 

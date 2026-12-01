@@ -71,7 +71,8 @@ export async function getLead(id: string) {
 
 export async function saveLead(lead: Lead) {
   await setJSON(`lead:${lead.id}`, lead, LEAD_TTL);
-  await zadd("leads", Date.parse(lead.createdAt), lead.id);
+  // Ordered by the latest activity, so someone who comes back to the cart today shows at the top, not where they first appeared.
+  await zadd("leads", Date.parse(lead.updatedAt || lead.createdAt), lead.id);
 }
 
 export async function listLeads(limit = 200) {
@@ -79,7 +80,9 @@ export async function listLeads(limit = 200) {
   const leads = await Promise.all(ids.map((id) => getJSON<Lead>(`lead:${id}`)));
   // Expired leads leave their id behind in the index: tidy those up as we go.
   await Promise.all(ids.filter((_, i) => !leads[i]).map((id) => zrem("leads", id)));
-  return leads.filter((lead): lead is Lead => Boolean(lead));
+  return leads
+    .filter((lead): lead is Lead => Boolean(lead))
+    .sort((a, b) => Date.parse(b.updatedAt || b.createdAt) - Date.parse(a.updatedAt || a.createdAt));
 }
 
 export async function updateLead(

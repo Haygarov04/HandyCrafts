@@ -116,5 +116,10 @@ export function money(value: number) {
   return `${value.toFixed(value % 1 ? 2 : 0)} ${currency}`;
 }
 
+/** Everything except the paint-it-yourself kit is painted by the workshop. */
+export function isPainted(product: ProductId) {
+  return product !== "kit";
+}
+
 export const productionDays = "10–15 работни дни";
 export const maxQty = 5;

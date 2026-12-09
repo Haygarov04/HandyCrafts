@@ -4,6 +4,7 @@ import { dict } from "@/lib/i18n";
 import { incr } from "@/lib/kv";
 import { sendContactMail } from "@/lib/mail";
 import { allow, cleanText } from "@/lib/security";
+import { getShopSettings, isPainted, pausedMessage } from "@/lib/shop-settings";
 import { absolute, business, siteName } from "@/lib/site";
 
 // The shop for AI agents: one set of read-only tools (products, prices, shipping, real photos, FAQ),
@@ -51,12 +52,15 @@ export function shopInfo() {
   };
 }
 
-export function listProducts() {
+export async function listProducts() {
+  const { paintedPaused } = await getShopSettings();
   return {
+    ...(paintedPaused ? { notice: pausedMessage.en } : {}),
     currency: "EUR",
     production_time: production,
     products: productIds.map((id) => ({
       id,
+      available: !(paintedPaused && isPainted(id)),
       name: catalog[id].label,
       description: descriptions[id],
       subjects: id === "keychain" ? ["pet"] : ["person", "pet"],
@@ -90,21 +94,28 @@ export function readChoice(input: Record<string, unknown>): Choice {
   return { product, size_cm: size, subject, people };
 }
 
-export function quote(input: Record<string, unknown>) {
+/** Throws while the shop has hand-painted pieces switched off and this is one of them. */
+async function ensureAvailable(product: ProductId) {
+  if (isPainted(product) && (await getShopSettings()).paintedPaused) throw new AgentError(pausedMessage.en, 409);
+}
+
+export async function quote(input: Record<string, unknown>) {
   const choice = readChoice(input);
+  await ensureAvailable(choice.product);
   const price = priceFor(choice.product, choice.size_cm, choice.people, choice.subject)!;
   return {
     ...choice,
     price_eur: price,
     shipping: "Not included. Bulgaria: courier rate (Econt or Speedy), paid on delivery. Other countries: see get_shipping.",
     production_time: production,
-    order_link: orderLink(choice).url,
+    order_link: (await orderLink(choice)).url,
   };
 }
 
 /** A studio link already set to the product, size and number of people. The customer uploads the photo there. */
-export function orderLink(input: Record<string, unknown>) {
+export async function orderLink(input: Record<string, unknown>) {
   const choice = readChoice(input);
+  await ensureAvailable(choice.product);
   const lang = input.lang === "bg" ? "bg" : "en";
   const params = new URLSearchParams({
     product: choice.product,

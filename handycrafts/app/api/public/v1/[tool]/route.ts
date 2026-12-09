@@ -15,7 +15,7 @@ const reads: Record<string, (query: Query) => unknown> = {
 };
 
 const json = (body: unknown, status = 200, cache = false) =>
-  Response.json(body, { status, headers: { ...cors, ...(cache && status === 200 ? { "Cache-Control": "public, max-age=600, s-maxage=3600" } : {}) } });
+  Response.json(body, { status, headers: { ...cors, ...(cache && status === 200 ? { "Cache-Control": "public, max-age=120, s-maxage=300" } : {}) } });
 
 function failure(error: unknown) {
   if (error instanceof AgentError) return json({ error: error.message }, error.status);
@@ -28,7 +28,7 @@ export async function GET(req: Request, { params }: { params: Promise<{ tool: st
   const read = reads[tool];
   if (!read) return json({ error: `Unknown endpoint. Use: ${Object.keys(reads).join(", ")}, inquiry (POST).` }, 404);
   try {
-    return json(read(Object.fromEntries(new URL(req.url).searchParams)), 200, true);
+    return json(await read(Object.fromEntries(new URL(req.url).searchParams)), 200, true);
   } catch (error) {
     return failure(error);
   }

@@ -7,6 +7,7 @@ import { pullImage, readStoredFile, saveFile, sniffImage } from "@/lib/files";
 import { incr } from "@/lib/kv";
 import { getDraft, saveDraft } from "@/lib/orders";
 import { allow, cleanText } from "@/lib/security";
+import { pausedMessage, pausedNow } from "@/lib/shop-settings";
 import { hasVehicle } from "@/lib/vision";
 import { editImage, streamToBuffer } from "@/lib/xai-image";
 
@@ -62,6 +63,8 @@ export async function POST(req: Request) {
     if (!isProductId(product) || !isOffered(product, subject) || priceFor(product, cm, 1, subject) === null) {
       return NextResponse.json({ error: tr("Избери продукт и размер.", "Choose a product and size.") }, { status: 400 });
     }
+    // The shop can stop taking hand-painted pieces (Настройки): then only the kit can be previewed.
+    if (await pausedNow(product)) return NextResponse.json({ error: tr(pausedMessage.bg, pausedMessage.en), paused: true }, { status: 409 });
     const people = normalizePeople(product, subject, form.get("people"));
 
     // A new photo, or the photo from an earlier try when the customer only regenerates.

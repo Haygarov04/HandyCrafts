@@ -21,6 +21,7 @@ import {
   priceFor,
   productIds,
   sizesFor,
+  isPainted,
   currentCm,
   isOffered,
   productsFor,
@@ -65,6 +66,8 @@ export default function StudioPage() {
     if (!cart.items.some((item) => item.draftId === preview.draftId)) queueMicrotask(() => setAdded(false));
   }, [added, cart.ready, cart.items, preview]);
   const [enabled, setEnabled] = useState<boolean | null>(null);
+  // Switched on in the panel: hand-painted pieces are greyed out and only the kit can be ordered.
+  const [paintedPaused, setPaintedPaused] = useState(false);
   const [restored, setRestored] = useState(false);
   const [converting, setConverting] = useState(false);
   // Full previews made from this photo; after a few, changes go through Handy AI instead of starting over.
@@ -120,7 +123,10 @@ export default function StudioPage() {
     });
     fetch("/api/studio/status")
       .then((res) => res.json())
-      .then((data) => setEnabled(Boolean(data.previews)))
+      .then((data) => {
+        setEnabled(Boolean(data.previews));
+        setPaintedPaused(data.paintedPaused === true);
+      })
       .catch(() => setEnabled(false));
   }, []);
 
@@ -156,7 +162,21 @@ export default function StudioPage() {
     if (preview && (preview.people || 1) !== n) setPreview(null);
   }
 
+  // While hand-painted pieces are paused, a figurine or keychain that was chosen (or saved) becomes the kit.
+  useEffect(() => {
+    if (!paintedPaused || !restored || !isPainted(product)) return;
+    queueMicrotask(() => {
+      setProduct("kit");
+      setCm(sizesFor("kit", subject)[0].cm);
+      if (preview && isPainted(preview.product)) {
+        setPreview(null);
+        setStep(0);
+      }
+    });
+  }, [paintedPaused, restored, product, subject, preview]);
+
   function chooseProduct(id: ProductId) {
+    if (paintedPaused && isPainted(id)) return;
     setProduct(id);
     setCm(sizesFor(id, subject)[0].cm);
     if (preview && preview.product !== id) setPreview(null);
@@ -165,7 +185,7 @@ export default function StudioPage() {
   function chooseSubject(id: SubjectId) {
     setSubject(id);
     // Keychains are only made of pets, and 14 cm figurines too: switch to what this subject can have.
-    const next = isOffered(product, id) ? product : "figurine";
+    const next = paintedPaused ? "kit" : isOffered(product, id) ? product : "figurine";
     if (next !== product) {
       setProduct(next);
       if (preview && preview.product !== next) setPreview(null);
@@ -369,19 +389,29 @@ export default function StudioPage() {
                 </button>
               ))}
             </div>
+            {paintedPaused ? (
+              <div className="mt-6 rounded-2xl border border-amber-300 bg-amber-50 px-4 py-3 text-sm leading-snug text-amber-950">
+                <b className="block font-semibold">{s.pausedTitle}</b>
+                {s.pausedText}
+              </div>
+            ) : null}
             {/* Two products side by side; a lone one, or a third (the pet kit), runs across the whole row. */}
             <div className={`mt-8 grid gap-3 sm:gap-4 ${productsFor(subject).length > 1 ? "grid-cols-2" : "grid-cols-1"}`}>
               {productsFor(subject).map((id, index, offered) => {
                 const wide = offered.length === 1 || (offered.length === 3 && index === 2);
+                const off = paintedPaused && isPainted(id);
                 return (
                 <button
                   key={id}
                   type="button"
                   onClick={() => chooseProduct(id)}
-                  className={`overflow-hidden rounded-[1.8rem] border-2 bg-white text-left transition ${wide ? "col-span-full flex items-center" : ""} ${
-                    product === id ? "border-ember shadow-[0_16px_40px_rgba(255,122,0,0.18)]" : "border-transparent hover:border-ink/15"
+                  disabled={off}
+                  aria-disabled={off}
+                  className={`relative overflow-hidden rounded-[1.8rem] border-2 bg-white text-left transition ${wide ? "col-span-full flex items-center" : ""} ${
+                    off ? "cursor-not-allowed border-transparent [&>span]:opacity-45 [&>span]:grayscale" : product === id ? "border-ember shadow-[0_16px_40px_rgba(255,122,0,0.18)]" : "border-transparent hover:border-ink/15"
                   }`}
                 >
+                  {off ? <b className="absolute left-1/2 top-[38%] z-10 -translate-x-1/2 whitespace-nowrap rounded-full bg-ink px-3 py-1.5 text-xs font-semibold text-paper shadow-lg">{s.unavailable}</b> : null}
                   <span className={`relative block overflow-hidden bg-sand ${wide ? "aspect-[3/4] w-36 shrink-0 self-stretch sm:w-48" : "aspect-[9/16]"}`}>
                     <Image
                       src={id === "figurine" && subject === "person" ? `/shop/people-${people}.webp` : id === "kit" ? (subject === "pet" ? "/shop/kit-dog.webp" : `/shop/kit-${Math.min(people, kitImages)}.webp`) : `/shop/${subject === "pet" ? "pet-" : ""}${id}.webp`}
@@ -840,7 +870,7 @@ export default function StudioPage() {
             <button
               type="button"
               onClick={addToCart}
-              disabled={!preview || busy || added}
+              disabled={!preview || busy || added || (paintedPaused && isPainted(preview.product))}
               className="shrink-0 whitespace-nowrap rounded-full bg-ink px-5 py-3 font-semibold text-paper transition hover:bg-ember hover:text-ink disabled:opacity-40 sm:px-7"
             >
               {added ? s.addedShort : s.addToCart}

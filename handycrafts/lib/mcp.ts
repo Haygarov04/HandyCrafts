@@ -155,7 +155,7 @@ export async function handleRpc(message: RpcRequest, req: Request) {
     case "resources/read": {
       const resource = resources.find((item) => item.uri === params.uri);
       if (!resource) return fail(id, -32002, "Resource not found");
-      const text = resource.name === "catalog.json" ? JSON.stringify({ ...shopInfo(), ...listProducts() }, null, 2) : await (resource.name === "llms.txt" ? llms() : llmsFull()).text();
+      const text = resource.name === "catalog.json" ? JSON.stringify({ ...shopInfo(), ...(await listProducts()) }, null, 2) : await (resource.name === "llms.txt" ? llms() : llmsFull()).text();
       return ok(id, { contents: [{ uri: resource.uri, mimeType: resource.mimeType, text }] });
     }
     case "prompts/list":

@@ -11,6 +11,7 @@ import { subscribe } from "@/lib/newsletter";
 import { notifyAll } from "@/lib/push";
 import { cleanOrigin } from "@/lib/attribution";
 import { allow, cleanText, sameOrigin } from "@/lib/security";
+import { isPainted, getShopSettings, pausedMessage } from "@/lib/shop-settings";
 
 export const runtime = "nodejs";
 
@@ -67,6 +68,7 @@ export async function POST(req: Request) {
     }
 
     const items: OrderItem[] = [];
+    const { paintedPaused } = await getShopSettings();
     for (const raw of rawItems) {
       const entry = raw as { draftId?: unknown; qty?: unknown; cm?: unknown };
       const draft = await getDraft(String(entry.draftId || ""));
@@ -75,6 +77,10 @@ export async function POST(req: Request) {
           { error: tr("Една от визуализациите е изтекла. Махни я от количката и я направи отново.", "One of the previews has expired. Remove it from the cart and make it again.") },
           { status: 400 }
         );
+      }
+      // Hand-painted pieces are switched off in the panel: only the kit can be ordered.
+      if (paintedPaused && isPainted(draft.product)) {
+        return NextResponse.json({ error: tr(pausedMessage.bg, pausedMessage.en) }, { status: 409 });
       }
       // The size can change after the preview, the product cannot.
       const cm = currentCm(draft.product, Number(entry.cm) || draft.cm);

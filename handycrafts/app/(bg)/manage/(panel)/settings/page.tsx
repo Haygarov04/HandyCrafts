@@ -34,7 +34,7 @@ export default async function SettingsPage() {
     <div className="space-y-5">
       <h1 className="text-3xl">Настройки</h1>
 
-      <PaintedToggle initial={shop.paintedPaused} />
+      <PaintedToggle initial={{ pausePeople: shop.pausePeople, pausePets: shop.pausePets }} />
 
       <section className="space-y-3">
         <h2 className="text-base">Известия</h2>

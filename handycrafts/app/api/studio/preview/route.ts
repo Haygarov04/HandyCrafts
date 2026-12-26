@@ -64,7 +64,7 @@ export async function POST(req: Request) {
       return NextResponse.json({ error: tr("Избери продукт и размер.", "Choose a product and size.") }, { status: 400 });
     }
     // The shop can stop taking hand-painted pieces (Настройки): then only the kit can be previewed.
-    if (await pausedNow(product)) return NextResponse.json({ error: tr(pausedMessage.bg, pausedMessage.en), paused: true }, { status: 409 });
+    if (await pausedNow(product, subject)) return NextResponse.json({ error: tr(pausedMessage.bg, pausedMessage.en), paused: true }, { status: 409 });
     const people = normalizePeople(product, subject, form.get("people"));
 
     // A new photo, or the photo from an earlier try when the customer only regenerates.

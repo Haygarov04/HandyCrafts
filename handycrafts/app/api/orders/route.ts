@@ -11,7 +11,7 @@ import { subscribe } from "@/lib/newsletter";
 import { notifyAll } from "@/lib/push";
 import { cleanOrigin } from "@/lib/attribution";
 import { allow, cleanText, sameOrigin } from "@/lib/security";
-import { isPainted, getShopSettings, pausedMessage } from "@/lib/shop-settings";
+import { isPainted, getShopSettings, pausedFor, pausedMessage } from "@/lib/shop-settings";
 
 export const runtime = "nodejs";
 
@@ -68,7 +68,7 @@ export async function POST(req: Request) {
     }
 
     const items: OrderItem[] = [];
-    const { paintedPaused } = await getShopSettings();
+    const shop = await getShopSettings();
     for (const raw of rawItems) {
       const entry = raw as { draftId?: unknown; qty?: unknown; cm?: unknown };
       const draft = await getDraft(String(entry.draftId || ""));
@@ -79,7 +79,7 @@ export async function POST(req: Request) {
         );
       }
       // Hand-painted pieces are switched off in the panel: only the kit can be ordered.
-      if (paintedPaused && isPainted(draft.product)) {
+      if (isPainted(draft.product) && pausedFor(shop, draft.subject || "person")) {
         return NextResponse.json({ error: tr(pausedMessage.bg, pausedMessage.en) }, { status: 409 });
       }
       // The size can change after the preview, the product cannot.

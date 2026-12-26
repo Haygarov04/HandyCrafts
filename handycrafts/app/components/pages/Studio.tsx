@@ -66,8 +66,9 @@ export default function StudioPage() {
     if (!cart.items.some((item) => item.draftId === preview.draftId)) queueMicrotask(() => setAdded(false));
   }, [added, cart.ready, cart.items, preview]);
   const [enabled, setEnabled] = useState<boolean | null>(null);
-  // Switched on in the panel: hand-painted pieces are greyed out and only the kit can be ordered.
-  const [paintedPaused, setPaintedPaused] = useState(false);
+  // Switched on in the panel, for people and for pets separately: hand-painted pieces are greyed out
+  // and only the kit can be ordered.
+  const [pause, setPause] = useState({ people: false, pets: false });
   const [restored, setRestored] = useState(false);
   const [converting, setConverting] = useState(false);
   // Full previews made from this photo; after a few, changes go through Handy AI instead of starting over.
@@ -125,7 +126,7 @@ export default function StudioPage() {
       .then((res) => res.json())
       .then((data) => {
         setEnabled(Boolean(data.previews));
-        setPaintedPaused(data.paintedPaused === true);
+        setPause({ people: data.pausePeople === true, pets: data.pausePets === true });
       })
       .catch(() => setEnabled(false));
   }, []);
@@ -155,6 +156,7 @@ export default function StudioPage() {
 
   // Only person figurines can have more than one person; other choices fall back to one.
   const people = normalizePeople(product, subject, peopleChoice);
+  const paintedPaused = subject === "pet" ? pause.pets : pause.people;
   const price = priceFor(product, cm, people, subject) ?? 0;
 
   function choosePeople(n: number) {
@@ -185,7 +187,8 @@ export default function StudioPage() {
   function chooseSubject(id: SubjectId) {
     setSubject(id);
     // Keychains are only made of pets, and 14 cm figurines too: switch to what this subject can have.
-    const next = paintedPaused ? "kit" : isOffered(product, id) ? product : "figurine";
+    const pausedThere = id === "pet" ? pause.pets : pause.people;
+    const next = pausedThere ? "kit" : isOffered(product, id) ? product : "figurine";
     if (next !== product) {
       setProduct(next);
       if (preview && preview.product !== next) setPreview(null);
